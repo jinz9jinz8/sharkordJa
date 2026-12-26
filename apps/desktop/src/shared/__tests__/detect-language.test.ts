@@ -29,15 +29,23 @@ describe('detectLanguage', () => {
 
   test('ignores letter case', () => {
     expect(detectLanguage(['PT-br'])).toBe('pt-BR');
-    expect(detectLanguage(['DE', 'IT'])).toBe('it');
+    expect(detectLanguage(['UND', 'IT'])).toBe('it');
   });
 
   test('prefers the first supported candidate in order', () => {
-    expect(detectLanguage(['de', 'ru', 'fr'])).toBe('ru');
+    expect(detectLanguage(['und', 'ru', 'fr'])).toBe('ru');
+  });
+
+  test('recognizes japanese and respects the preferred language order', () => {
+    expect(detectLanguage(['ja'])).toBe('ja');
+    expect(detectLanguage(['ja-JP'])).toBe('ja');
+    expect(detectLanguage(['JA-jp', 'en'])).toBe('ja');
+    expect(detectLanguage(['en', 'ja-JP'])).toBe('en');
+    expect(detectLanguage(['und', 'ja'])).toBe('ja');
   });
 
   test('falls back to english when nothing is supported', () => {
-    expect(detectLanguage(['de', 'ja'])).toBe('ja');
+    expect(detectLanguage(['und', 'zxx'])).toBe('en');
     expect(detectLanguage([])).toBe('en');
   });
 });

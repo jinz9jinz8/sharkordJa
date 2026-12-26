@@ -96,6 +96,17 @@
   "pluginInstallDocsNote": "詳しい情報は次のドキュメントを確認してね：",
   "pluginInstallConfirmBtn": "プラグインをインストール",
   "pluginInstallConfirmCountdown": "待機中（{{seconds}}秒）",
+  "pluginVersionsTitle": "{{name}}のバージョン一覧",
+  "pluginVersionsDesc": "インストールするバージョンを選択してください。別のSDK向けに作成されたバージョンはこのサーバーで実行できません。",
+  "pluginVersionLatest": "最新",
+  "pluginVersionInstalled": "インストール済み",
+  "pluginDowngradeTitle": "古いバージョン",
+  "pluginDowngradeDesc": "現在より古いバージョンです。必要な修正や機能が含まれていない可能性があります。",
+  "pluginMajorDowngradeTitle": "メジャーバージョンのダウングレード",
+  "pluginMajorDowngradeDesc": "以前のメジャーバージョンに戻すことはお勧めしません。新しいバージョンでデータが移行されていると、古いバージョンではデータを読み込めなかったり、正常に動作しなかったりする可能性があります。続行する前にプラグインのデータをバックアップしてください。",
+  "pluginAcceptRisk": "リスクを理解しました",
+  "pluginVersionInstallBtn": "v{{version}}をインストール",
+  "pluginVersionPick": "バージョンを選択",
   "searchTruncated": "最新の一致結果のみを表示中。絞り込むには検索条件を詳しくしてね。",
   "screenShareTitle": "画面を共有",
   "screenShareMessage": "次に共有する画面またはウィンドウを選択する。",
@@ -152,5 +163,7 @@
   "serverWizardMediaProxyDisable": "埋め込みメディアは元のサイトから直接読み込まれ、閲覧した全員のIPアドレスがサイト側に伝わる。",
   "serverWizardDoneTitle": "{{serverName}} の準備ができたよ！",
   "serverWizardDoneDesc": "Sharkordへようこそ。サーバーのセットアップが完了したよ。フレンドを招待して楽しもう！",
-  "serverWizardDoneButton": "はじめる"
+  "serverWizardDoneButton": "はじめる",
+  "resetCodeTitle": "パスワードのリセットコード",
+  "resetCodeDesc": "このコードは{{name}}さんだけに伝えてください。{{time}}までにログイン画面の「パスワードをお忘れですか？」から一度だけ使用できます。"
 }

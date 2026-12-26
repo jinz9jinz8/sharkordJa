@@ -111,6 +111,7 @@
   "searchResults": "検索結果 ({{count}})",
   "wasReactedBy": "{{reacters}} がリアクションしました。",
   "andMore": "他 {{count}} 人",
+  "pluginUnavailable": "このプラグインは現在利用できません",
   "typeAMessage": "メッセージを送信...",
   "messageChannel": "「{{name}}」へメッセージを送信",
   "toggleParticipants": "参加者の表示/非表示",
@@ -140,8 +141,7 @@
   "commandResponse": "応答",
   "commandArgRequired": "必須",
   "commandArgOptional": "任意",
-  "commandArgYes": "はい",
-  "commandArgNo": "いいえ",
+  "commandRemove": "コマンドを削除",
   "commandArgMissing": "/{{commandName}} には {{argName}} の値が必要です。",
   "mutedByModerator": "モデレーターによってミュートされました。",
   "cannotPlayStreamCodec": "お使いのブラウザはこの配信で使用されているビデオコーデックを再生できません。デスクトップアプリかChromiumベースのブラウザをお試しください。",
@@ -165,5 +165,13 @@
   "openInNewTab": "新しいタブで開く",
   "tableShowingRange_one": "{{count}} 件中 {{from}} 〜 {{to}} 件を表示",
   "tableShowingRange_other": "{{count}} 件中 {{from}} 〜 {{to}} 件を表示",
-  "tableNoMatches": "「{{query}}」に一致する項目は見つかりませんでした"
+  "tableNoMatches": "「{{query}}」に一致する項目は見つかりませんでした",
+  "needsAttention": "要確認",
+  "pickerNone": "なし",
+  "pickerSearch": "検索...",
+  "pickerEmpty": "結果がありません",
+  "pickerUnknown": "不明",
+  "copy": "コピー",
+  "download": "ダウンロード",
+  "recoveryCodeCopied": "コードをクリップボードにコピーしました"
 }
