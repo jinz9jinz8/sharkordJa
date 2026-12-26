@@ -1,0 +1,200 @@
+{
+  "welcomeTitle": "Sharkordへようこそ",
+  "addServerTitle": "サーバーを追加",
+  "addServerDescription": "接続するサーバーのアドレスを入力してください。",
+  "connect": "接続",
+  "connecting": "接続中...",
+  "cancel": "キャンセル",
+  "addServerTooltip": "サーバーを追加",
+  "hideServerList": "サーバー一覧を隠す",
+  "removeServer": "サーバーを一覧から削除",
+  "serverStatus": {
+    "idle": "接続待ち",
+    "loading": "読み込み中",
+    "connecting": "接続中...",
+    "connected": "接続済み",
+    "signed-out": "ログアウト済み",
+    "disconnected": "切断済み",
+    "error": "読み込めませんでした。選択すると再試行します",
+    "server-outdated": "サーバーのSharkordが古いため、サーバーが更新されるまでデスクトップ機能は使えません",
+    "app-outdated": "このサーバーには新しいバージョンのSharkordアプリが必要です。アプリを更新するまでデスクトップ機能は使えません"
+  },
+  "errors": {
+    "invalidUrl": "サーバーのアドレスが正しくありません。",
+    "unreachable": "指定されたアドレスのSharkordサーバーに接続できませんでした。",
+    "duplicate": "このサーバーはすでに追加されています。"
+  },
+  "menu": {
+    "servers": "サーバー",
+    "addServer": "サーバーを追加...",
+    "hideServerList": "サーバー一覧を隠す",
+    "showServerList": "サーバー一覧を表示",
+    "removeCurrentServer": "現在のサーバーを一覧から削除...",
+    "toggleMenuBar": "メニューバーの表示切り替え",
+    "advanced": "詳細設定",
+    "desktopSettings": "デスクトップ設定...",
+    "togglePerformanceOverlay": "パフォーマンス表示の切り替え",
+    "openAppFolder": "アプリフォルダーを開く",
+    "openLogsFolder": "ログフォルダーを開く",
+    "resetApp": "アプリをリセット..."
+  },
+  "contextMenu": {
+    "undo": "元に戻す",
+    "redo": "やり直す",
+    "cut": "切り取り",
+    "copy": "コピー",
+    "paste": "貼り付け",
+    "delete": "削除",
+    "selectAll": "すべて選択",
+    "addToDictionary": "辞書に追加"
+  },
+  "tray": {
+    "show": "Sharkordを表示",
+    "quit": "Sharkordを終了"
+  },
+  "hotkeyDescription": "Sharkordのホットキー: {{shortcut}}",
+  "removeDialog": {
+    "title": "サーバーを一覧から削除",
+    "message": "{{name}}を一覧から削除しますか？この端末ではこのサーバーからログアウトします。",
+    "confirm": "一覧から削除",
+    "cancel": "キャンセル"
+  },
+  "resetDialog": {
+    "title": "アプリをリセットしますか？",
+    "message": "すべてのサーバーからログアウトし、この端末に保存されたサーバー情報と設定をすべて削除します。その後、アプリが再起動します。",
+    "confirm": "リセット",
+    "cancel": "キャンセル"
+  },
+  "mediaDialog": {
+    "title": "{{name}}にマイクとカメラの使用を許可しますか？",
+    "message": "{{name}}がボイスチャンネルへの参加などのためにマイクとカメラの使用を求めています。許可すると、今後このサーバーでは確認画面が表示されません。",
+    "allow": "許可",
+    "deny": "拒否"
+  },
+  "externalLinkDialog": {
+    "title": "外部アプリを開きますか？",
+    "message": "このリンクを開くと、コンピューター上のアプリが起動します。\n\n{{url}}\n\nリンクの提供元を信頼できる場合のみ続行してください。",
+    "open": "開く",
+    "cancel": "キャンセル",
+    "alwaysAllow": "{{name}}が{{scheme}}リンクを開くことを常に許可する"
+  },
+  "sourcePicker": {
+    "title": "共有する対象を選択",
+    "screens": "画面",
+    "windows": "ウィンドウ"
+  },
+  "settings": {
+    "title": "デスクトップ設定",
+    "general": "一般",
+    "autoStart": "ログイン時に起動",
+    "autoStartDescription": "コンピューターへのログイン時にSharkordを自動で起動します。",
+    "closeToTray": "閉じたときにトレイに格納",
+    "closeToTrayDescription": "ウィンドウを閉じてもトレイでSharkordの実行を続けます。トレイのない環境ではオフにしてください。",
+    "startToTray": "起動時にトレイに最小化",
+    "startToTrayDescription": "ログイン時にSharkordを起動するときはウィンドウを表示せず、トレイに格納します。トレイアイコンから開けます。",
+    "dynamicTrayIcon": "サーバーのロゴをアプリアイコンに使用",
+    "dynamicTrayIconDescription": "トレイとウィンドウのアイコンに、Sharkordのロゴの代わりに表示中のサーバーのロゴを使います。",
+    "connectAllOnStartup": "起動時にすべてのサーバーに接続",
+    "connectAllOnStartupDescription": "すべてのサーバーの未読件数と通知を受け取れるよう、起動時に各サーバーをバックグラウンドで読み込みます。メモリ使用量が増えます。",
+    "autoUpdate": "アップデートを自動でインストール",
+    "autoUpdateDescription": "新しいバージョンをバックグラウンドでダウンロードし、準備ができたら再起動を促します。",
+    "performance": "パフォーマンス",
+    "spellcheck": "スペルチェック",
+    "spellcheckDescription": "入力中にスペルミスのある単語に下線を表示します。辞書にない言語で入力する場合はオフにしてください。",
+    "throttleHiddenServers": "非表示のサーバーの動作を制限",
+    "throttleHiddenServersDescription": "表示していないサーバーのタイマーや描画の頻度を下げ、CPUとバッテリーの消費を抑えます。バックグラウンドのサーバーが正常に動作しない場合はオフにしてください。",
+    "gpuEncoding": "可能な場合はGPUでエンコード",
+    "gpuEncodingDescription": "可能な場合はWebカメラと画面共有の映像をGPUでエンコードします。アプリの再起動後に反映されます。",
+    "performanceOverlay": "パフォーマンス表示",
+    "performanceOverlayDescription": "アプリのメモリとCPUの使用状況を小さなウィンドウに表示します。",
+    "togglePerformanceOverlay": "パフォーマンス表示の切り替え",
+    "screenShare": "画面共有",
+    "captureAllAudioOutputs": "すべての出力から音声を取り込む",
+    "captureAllAudioOutputsDescription": "EasyEffectsやフィルターチェーンなどの仮想出力を使うアプリの音声も共有します。視聴者に配信の音声が届かない場合はオンにしてください。",
+    "menuBar": "メニューバー",
+    "menuBarDescription": "ウィンドウのメニューバーを表示または非表示にします。Ctrl+Shift+Mでも切り替えられます。",
+    "shortcuts": "ショートカット",
+    "shortcutsDescription": "デスクトップアプリ全体で使えるグローバルショートカットです。",
+    "shortcut": {
+      "selectServer": "1～9番目のサーバーに切り替え",
+      "addServer": "サーバーを追加",
+      "toggleServerList": "サーバー一覧の表示切り替え",
+      "toggleMenuBar": "メニューバーの表示切り替え",
+      "togglePerformanceOverlay": "パフォーマンス表示の切り替え"
+    },
+    "updates": "アップデート",
+    "updatesDescription": "Sharkordアプリを最新の状態に保ちます。",
+    "currentVersion": "現在のバージョン",
+    "updateStatus": {
+      "unsupported": {
+        "title": "アップデートを利用できません",
+        "description": "このビルドは自動更新に対応していません。リリースページから新しいバージョンをダウンロードしてください。"
+      },
+      "idle": {
+        "title": "未確認",
+        "description": "新しいバージョンがあるか確認します。"
+      },
+      "checking": {
+        "title": "アップデートを確認中",
+        "description": "アプリの新しいバージョンを探しています。"
+      },
+      "up-to-date": {
+        "title": "最新の状態です",
+        "description": "最新バージョンのアプリを使用しています。"
+      },
+      "available": {
+        "title": "アップデートがあります",
+        "description": "バージョン{{version}}をダウンロードできます。",
+        "manualDescription": "バージョン{{version}}が公開されました。macOSでは手動でダウンロードしてインストールしてください。"
+      },
+      "downloading": {
+        "title": "アップデートをダウンロード中",
+        "description": "バージョン{{version}}をダウンロード中です（{{percent}}%）。"
+      },
+      "ready": {
+        "title": "アップデートの準備完了",
+        "description": "バージョン{{version}}のダウンロードが完了しました。アプリを再起動してインストールしてください。"
+      },
+      "error": {
+        "title": "アップデートの確認に失敗しました",
+        "description": "接続を確認して、もう一度お試しください。"
+      }
+    },
+    "checkForUpdates": "アップデートを確認",
+    "downloadUpdate": "アップデートをダウンロード",
+    "installUpdate": "再起動して更新",
+    "latestVersion": "最新バージョン",
+    "unknownVersion": "不明",
+    "appFolder": "アプリフォルダー",
+    "appFolderDescription": "サーバー、ログイン情報、設定の保存場所です。",
+    "openAppFolder": "アプリフォルダーを開く",
+    "logsFolder": "ログフォルダー",
+    "logsFolderDescription": "アプリのログファイルです。問題を報告するときはmain.logを添付してください。",
+    "openLogsFolder": "ログフォルダーを開く",
+    "trustedLinks": "信頼済みのリンク",
+    "trustedLinksDescription": "これらのサーバーが確認なしで他のアプリで開けるリンクです。",
+    "noTrustedLinks": "信頼済みのリンクはありません。サーバーがアプリへのリンクを開くときに「常に許可する」にチェックを入れると追加できます。",
+    "revokeTrustedLink": "信頼を取り消す"
+  },
+  "updateDialog": {
+    "title": "アップデートの準備完了",
+    "message": "Sharkord {{version}}をダウンロードしました。今すぐ再起動してインストールできます。後で行う場合は次回終了時にインストールします。",
+    "restart": "今すぐ再起動",
+    "later": "後で"
+  },
+  "manualUpdateDialog": {
+    "title": "アップデートがあります",
+    "message": "Sharkord {{version}}が公開されました。macOS版はまだ自動更新できないため、手動でダウンロードしてインストールしてください。",
+    "download": "ダウンロード"
+  },
+  "updateNotification": {
+    "title": "アップデートがあります",
+    "body": "Sharkord {{version}}が公開されました。クリックするとアップデート設定が開きます。"
+  },
+  "serverPlaceholder": {
+    "loading": "{{name}}に接続中...",
+    "errorTitle": "{{name}}に接続できませんでした",
+    "errorDescription": "サーバーが応答しません。オンラインか確認して、もう一度お試しください。",
+    "retry": "再試行"
+  }
+}

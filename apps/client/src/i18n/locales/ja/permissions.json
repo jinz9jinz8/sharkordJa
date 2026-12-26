@@ -1,7 +1,15 @@
 {
   "noPermissions": "権限なし",
+  "searchPlaceholder": "権限を検索...",
+  "noSearchResults": "検索に一致する権限はありません",
+  "groups": {
+    "messages": "メッセージ",
+    "voice": "音声とビデオ",
+    "members": "メンバー",
+    "plugins": "プラグイン",
+    "administration": "管理"
+  },
   "headers": {
-    "server": "権限",
     "channel": "チャンネル権限"
   },
   "server": {
@@ -20,7 +28,9 @@
     "MANAGE_ROLES": "ロールを管理",
     "MANAGE_EMOJIS": "絵文字を管理",
     "MANAGE_SETTINGS": "サーバー設定を管理",
+    "MANAGE_RATE_LIMITS": "レート制限を管理",
     "MANAGE_USERS": "ユーザーを管理",
+    "RESET_USER_PASSWORDS": "ユーザーのパスワードをリセット",
     "MOVE_MEMBERS": "メンバーを移動",
     "MANAGE_MESSAGES": "メッセージを管理",
     "MANAGE_STORAGE": "ストレージを管理",
@@ -48,7 +58,9 @@
     "MANAGE_ROLES": "ロールの作成、更新、削除を行う権限を付与する。",
     "MANAGE_EMOJIS": "絵文字の作成、更新、削除を行う権限を付与する。",
     "MANAGE_SETTINGS": "サーバー設定を管理する権限を付与する。",
+    "MANAGE_RATE_LIMITS": "サーバーのレート制限を表示・変更する権限を付与する。",
     "MANAGE_USERS": "ユーザーを管理する権限を付与する。",
+    "RESET_USER_PASSWORDS": "ログインできないユーザーのパスワードリセットコードを生成する権限を付与する。自分が持っていない権限を持つユーザーとオーナーは対象外。モデレーション画面を開くには「ユーザーを管理」権限が必要。",
     "MOVE_MEMBERS": "ボイスチャンネル間でメンバーを移動させる権限を付与する。",
     "MANAGE_MESSAGES": "全ユーザーのメッセージを編集または削除して管理する権限を付与する。",
     "MANAGE_STORAGE": "アップロードの有効化・無効化など、ストレージを管理する権限を付与する。",
