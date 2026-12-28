@@ -45,6 +45,11 @@ const onLoad = (ctx) => {
       channelId,
       `<p>${textContent.replace('ping', 'pong')}</p>`
     );
+
+    await ctx.messages.send(channelId, '<p>Relayed message</p>', {
+      authorName: 'Relay Alice',
+      authorAvatarUrl: 'https://example.org/relay-avatar.svg'
+    });
   });
 
   ctx.commands.register({

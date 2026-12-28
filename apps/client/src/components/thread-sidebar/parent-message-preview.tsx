@@ -1,4 +1,5 @@
 import { MessageAuthorAvatar } from '@/components/message-author-avatar';
+import { MessageBotBadge } from '@/components/message-author-avatar/message-bot-badge';
 import { useParentMessage } from '@/features/server/messages/hooks';
 import type { TJoinedMessage } from '@sharkord/shared';
 import { Spinner } from '@sharkord/ui';
@@ -19,12 +20,12 @@ const ParentMessageContent = memo(
       <div className="px-4 py-3 border-b border-border bg-secondary/30 max-h-64 overflow-auto">
         <div className="flex items-center gap-2 mb-1">
           <MessageAuthorAvatar
-            userId={parentMessage.userId}
-            pluginId={parentMessage.pluginId}
+            author={parentMessage}
             className="h-8 w-8"
             showUserPopover
           />
           <span className="text-sm font-medium">{authorName}</span>
+          <MessageBotBadge pluginId={parentMessage.pluginId} />
         </div>
         <div className="text-sm opacity-80">
           <MessageRenderer message={parentMessage} />

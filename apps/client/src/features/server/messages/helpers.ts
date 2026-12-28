@@ -1,4 +1,11 @@
 import type { TConversationKey } from '@/types';
+import type { TMessageAuthor } from '@sharkord/shared';
+
+export const sameMessageAuthor = (a: TMessageAuthor, b: TMessageAuthor) =>
+  a.pluginId === b.pluginId &&
+  a.userId === b.userId &&
+  (!a.pluginId ||
+    (a.authorName === b.authorName && a.authorAvatarUrl === b.authorAvatarUrl));
 
 const messageHighlightTimeouts = new WeakMap<Element, NodeJS.Timeout>();
 

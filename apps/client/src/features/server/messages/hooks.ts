@@ -20,6 +20,7 @@ import {
 import {
   findMessageElement,
   highlightMessageElement,
+  sameMessageAuthor,
   waitForMessageElement
 } from './helpers';
 import {
@@ -71,11 +72,7 @@ const useGroupedMessages = (messages: TJoinedMessage[]) =>
         continue;
       }
 
-      const sameAuthor = message.pluginId
-        ? lastMessage.pluginId === message.pluginId
-        : lastMessage.userId === message.userId;
-
-      if (!sameAuthor) {
+      if (!sameMessageAuthor(message, lastMessage)) {
         grouped.push({
           key: `${message.id}`,
           messages: [message]

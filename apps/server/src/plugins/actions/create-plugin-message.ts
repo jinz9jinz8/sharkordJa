@@ -1,8 +1,8 @@
+import type { TPluginMessageSendOptions } from '@sharkord/plugin-sdk';
 import {
   FileSaveType,
   getPlainTextFromHtml,
-  isEmptyMessage,
-  type TPluginMessageComponent
+  isEmptyMessage
 } from '@sharkord/shared';
 import { eq } from 'drizzle-orm';
 import { pluginManager } from '..';
@@ -20,20 +20,10 @@ import { eventBus } from '../event-bus';
 import { assertPluginCanMessageUser } from './assert-plugin-can-message-user';
 import { parsePluginMessageComponents } from './plugin-message-components';
 
-type TPluginMessageFile = {
-  name: string;
-  data: Uint8Array;
-};
-
-type TCreatePluginMessageOptions = {
+type TCreatePluginMessageOptions = TPluginMessageSendOptions & {
   pluginId: string;
   channelId: number;
   content: string;
-  parentMessageId?: number;
-  replyToMessageId?: number;
-  files?: TPluginMessageFile[];
-  previews?: boolean;
-  components?: TPluginMessageComponent[];
 };
 
 const createPluginMessage = async (
@@ -135,6 +125,33 @@ const createPluginMessage = async (
     message: `At most ${settings.storageMaxFilesPerMessage} file(s) can be attached per message.`
   });
 
+  const { authorName, authorAvatarUrl } = options;
+
+  if (authorName !== undefined) {
+    invariant(
+      typeof authorName === 'string' &&
+        authorName.length <= 80 &&
+        /\S/u.test(authorName) &&
+        !/[\p{Cc}\p{Bidi_Control}]/u.test(authorName),
+      { code: 'BAD_REQUEST', message: 'Invalid message author name.' }
+    );
+  }
+
+  if (authorAvatarUrl !== undefined) {
+    const url =
+      typeof authorAvatarUrl === 'string' && authorAvatarUrl.length <= 2048
+        ? URL.parse(authorAvatarUrl)
+        : null;
+
+    invariant(
+      url && url.protocol === 'https:' && !url.username && !url.password,
+      {
+        code: 'BAD_REQUEST',
+        message: 'Invalid message author avatar URL.'
+      }
+    );
+  }
+
   const parsedComponents =
     components === undefined ? null : parsePluginMessageComponents(components);
 
@@ -165,6 +182,8 @@ const createPluginMessage = async (
         channelId,
         userId: null,
         pluginId,
+        authorName: authorName?.trim(),
+        authorAvatarUrl,
         pluginComponents: parsedComponents,
         content: sanitizedContent,
         editable: false,
@@ -221,4 +240,3 @@ const createPluginMessage = async (
 };
 
 export { createPluginMessage };
-export type { TPluginMessageFile };

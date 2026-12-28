@@ -23,6 +23,9 @@ const buildMediaProxyUrl = (url: string): string => {
   return `${MEDIA_PROXY_PATH}?${params.toString()}`;
 };
 
+const getAuthorAvatarUrl = (url: string | null, proxyEnabled: boolean) =>
+  url && proxyEnabled ? buildMediaProxyUrl(url) : url;
+
 const proxyMessageMetadata = (
   metadata: TMessageMetadata[] | null
 ): TMessageMetadata[] | null => {
@@ -46,6 +49,7 @@ const proxyMessageMetadata = (
 
 export {
   buildMediaProxyUrl,
+  getAuthorAvatarUrl,
   MEDIA_PROXY_PATH,
   proxyMessageMetadata,
   verifyMediaUrl

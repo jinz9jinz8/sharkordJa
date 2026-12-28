@@ -1,14 +1,13 @@
-import { PluginAvatar } from '@/components/plugin-avatar';
-import { UserAvatar } from '@/components/user-avatar';
+import { MessageAuthorAvatar } from '@/components/message-author-avatar';
+import { MessageBotBadge } from '@/components/message-author-avatar/message-bot-badge';
 import { setMessageJumpTarget } from '@/features/app/actions';
 import { useChannelById } from '@/features/server/channels/hooks';
-import { usePluginMetadata } from '@/features/server/plugins/hooks';
 import { useUserById } from '@/features/server/users/hooks';
-import { getRenderedUsername } from '@/helpers/get-rendered-username';
 import { type TJoinedMessage } from '@sharkord/shared';
 import { CornerUpLeft } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMessageAuthorName } from './hooks/use-message-author-name';
 import { getReplyTargetSnippet } from './reply-preview-helpers';
 
 type TMessageReplyPreviewWrapperProps = {
@@ -23,7 +22,10 @@ const MessageReplyPreviewWrapper = memo(
 
     const replyTarget = message.replyTo;
     const replyTargetUser = useUserById(replyTarget?.userId ?? null);
-    const replyTargetPlugin = usePluginMetadata(replyTarget?.pluginId);
+    const replyTargetAuthorName = useMessageAuthorName(
+      replyTarget,
+      t('unknownUser')
+    );
 
     const onReplyJumpClick = useCallback(() => {
       if (!message.replyToMessageId) {
@@ -43,20 +45,6 @@ const MessageReplyPreviewWrapper = memo(
       message.parentMessageId,
       channel?.isDm
     ]);
-
-    const replyTargetAuthorName = useMemo(() => {
-      if (replyTargetPlugin) {
-        return (
-          replyTargetPlugin.name ?? replyTarget?.pluginId ?? t('unknownUser')
-        );
-      }
-
-      if (replyTargetUser) {
-        return getRenderedUsername(replyTargetUser);
-      }
-
-      return t('unknownUser');
-    }, [replyTargetPlugin, replyTarget, replyTargetUser, t]);
 
     const replyTargetSnippet = useMemo(
       () => getReplyTargetSnippet(replyTarget, t),
@@ -96,15 +84,9 @@ const MessageReplyPreviewWrapper = memo(
             className="ml-1 -mt-2 flex min-w-0 max-w-full items-center gap-1.5 rounded-sm px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground"
             onClick={onReplyJumpClick}
           >
-            {replyTarget?.pluginId ? (
-              <PluginAvatar
-                name={replyTargetPlugin?.name}
-                avatarUrl={replyTargetPlugin?.avatarUrl}
-                className="h-4 w-4"
-              />
-            ) : replyTargetUser ? (
-              <UserAvatar
-                userId={replyTargetUser.id}
+            {replyTarget && (replyTarget.pluginId || replyTargetUser) ? (
+              <MessageAuthorAvatar
+                author={replyTarget}
                 className="h-4 w-4"
                 showStatusBadge={false}
               />
@@ -117,6 +99,7 @@ const MessageReplyPreviewWrapper = memo(
             <span className="max-w-40 truncate font-medium">
               {replyTargetAuthorName}
             </span>
+            <MessageBotBadge pluginId={replyTarget?.pluginId ?? null} />
             <span className="truncate opacity-90">{replyTargetSnippet}</span>
           </button>
         </div>

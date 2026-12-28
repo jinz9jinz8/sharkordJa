@@ -124,10 +124,13 @@ export type TJoinedMessageReaction = TMessageReaction & {
   file: TFile | null;
 };
 
-export type TMessageReplyPreview = Pick<
+export type TMessageAuthor = Pick<
   TMessage,
-  'id' | 'content' | 'userId' | 'pluginId'
+  'userId' | 'pluginId' | 'authorName' | 'authorAvatarUrl'
 >;
+
+export type TMessageReplyPreview = TMessageAuthor &
+  Pick<TMessage, 'id' | 'content'>;
 
 export type TJoinedMessage = TMessage & {
   files: TFile[];

@@ -16,7 +16,9 @@ import {
   sql
 } from 'drizzle-orm';
 import { db } from '..';
+import { getAuthorAvatarUrl } from '../../helpers/media-proxy';
 import { messages, threadFollowers } from '../schema';
+import { getSettings } from './server';
 
 const THREAD_SUMMARY_USERS_LIMIT = 6;
 
@@ -143,6 +145,8 @@ const followedThreadColumns = {
   lastReplyAt: threadFollowers.lastReplyAt,
   channelId: messages.channelId,
   userId: messages.userId,
+  authorName: messages.authorName,
+  authorAvatarUrl: messages.authorAvatarUrl,
   pluginId: messages.pluginId,
   content: messages.content
 };
@@ -154,12 +158,17 @@ const withThreadSummaries = async (
 ): Promise<TFollowedThread[]> => {
   if (rows.length === 0) return [];
 
-  const getThreadSummary = await getThreadSummaries(
-    rows.map((row) => row.parentMessageId)
-  );
+  const [getThreadSummary, { storageMediaProxyEnabled }] = await Promise.all([
+    getThreadSummaries(rows.map((row) => row.parentMessageId)),
+    getSettings()
+  ]);
 
   return rows.map((row) => ({
     ...row,
+    authorAvatarUrl: getAuthorAvatarUrl(
+      row.authorAvatarUrl,
+      storageMediaProxyEnabled
+    ),
     ...getThreadSummary(row.parentMessageId)
   }));
 };

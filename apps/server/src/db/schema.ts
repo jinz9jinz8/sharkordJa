@@ -321,6 +321,8 @@ const messages = sqliteTable(
       onDelete: 'cascade'
     }),
     pluginId: text('plugin_id'),
+    authorName: text('author_name'),
+    authorAvatarUrl: text('author_avatar_url'),
     pluginComponents: text('plugin_components', {
       mode: 'json'
     }).$type<TPluginMessageComponent[] | null>(),

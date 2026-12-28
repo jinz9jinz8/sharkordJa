@@ -84,6 +84,12 @@ const onLoad = (ctx) => {
         required: false
       },
       {
+        name: 'authorName', type: 'string', required: false
+      },
+      {
+        name: 'authorAvatarUrl', type: 'string', required: false
+      },
+      {
         name: 'replyToMessageId',
         type: 'number',
         required: false
@@ -92,6 +98,8 @@ const onLoad = (ctx) => {
     async executes(invokerCtx, args) {
       return ctx.messages.send(args.channelId, args.content, {
         parentMessageId: args.parentMessageId,
+        authorName: args.authorName,
+        authorAvatarUrl: args.authorAvatarUrl,
         replyToMessageId: args.replyToMessageId
       });
     }

@@ -1,4 +1,5 @@
 import { MessageAuthorAvatar } from '@/components/message-author-avatar';
+import { MessageBotBadge } from '@/components/message-author-avatar/message-bot-badge';
 import { PluginSlotRenderer } from '@/components/plugin-slot-renderer';
 import { RelativeTime } from '@/components/relative-time';
 import { useIsOwnUser, useUserById } from '@/features/server/users/hooks';
@@ -67,8 +68,7 @@ const MessagesGroup = memo(
     const groupContent = (
       <div className="flex min-w-0 max-w-dvw gap-1 pl-2 pt-2 pr-2">
         <MessageAuthorAvatar
-          userId={firstMessage.userId}
-          pluginId={firstMessage.pluginId}
+          author={firstMessage}
           className="h-10 w-10"
           showUserPopover
         />
@@ -78,16 +78,13 @@ const MessagesGroup = memo(
               className={cn(
                 isOwnUser && 'font-bold',
                 isDeletedUser && 'line-through text-muted-foreground',
+                'min-w-0 wrap-anywhere',
                 isPluginMessage && 'text-primary/80'
               )}
             >
               {authorName}
             </span>
-            {isPluginMessage && (
-              <span className="inline-flex items-center rounded-sm bg-primary/10 px-1.5 py-0.5 text-3xs font-medium text-primary/60 uppercase tracking-wide">
-                bot
-              </span>
-            )}
+            <MessageBotBadge pluginId={firstMessage.pluginId} />
             <PluginSlotRenderer
               slotId={PluginSlot.MESSAGE_AUTHOR}
               props={pluginProps}

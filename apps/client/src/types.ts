@@ -132,9 +132,4 @@ export type TMessageJumpToTarget = {
   highlightTime?: number;
 };
 
-export type TReplyTarget = {
-  userId: number | null;
-  pluginId: string | null;
-};
-
 export type { TStreamQuality };

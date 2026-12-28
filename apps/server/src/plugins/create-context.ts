@@ -275,14 +275,10 @@ const createUnloadContext = ({
   messages: {
     send: async (channelId, content, options) =>
       createPluginMessage({
+        ...options,
         pluginId,
         channelId,
-        content,
-        parentMessageId: options?.parentMessageId,
-        replyToMessageId: options?.replyToMessageId,
-        files: options?.files,
-        previews: options?.previews,
-        components: options?.components
+        content
       }),
     edit: async (messageId, content, options) =>
       editPluginMessage({

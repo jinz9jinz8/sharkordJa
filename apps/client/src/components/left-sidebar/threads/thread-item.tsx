@@ -1,4 +1,5 @@
 import { MessageAuthorAvatar } from '@/components/message-author-avatar';
+import { MessageBotBadge } from '@/components/message-author-avatar/message-bot-badge';
 import { RelativeTime } from '@/components/relative-time';
 import { ThreadRepliesSummary } from '@/components/thread-replies-summary';
 import { setSelectedThread } from '@/features/app/actions';
@@ -48,8 +49,7 @@ const ThreadItem = memo(({ thread }: TThreadItemProps) => {
       )}
     >
       <MessageAuthorAvatar
-        userId={thread.userId}
-        pluginId={thread.pluginId}
+        author={thread}
         className="size-9"
         showStatusBadge={false}
       />
@@ -63,6 +63,7 @@ const ThreadItem = memo(({ thread }: TThreadItemProps) => {
           >
             {authorName}
           </span>
+          <MessageBotBadge pluginId={thread.pluginId} />
           <RelativeTime date={new Date(thread.lastReplyAt)} compact>
             {(relativeTime) => (
               <span className="ml-auto shrink-0 text-xs text-muted-foreground">

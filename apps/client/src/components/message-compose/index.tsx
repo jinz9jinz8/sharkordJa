@@ -1,4 +1,5 @@
 import { EmojiPicker } from '@/components/emoji-picker';
+import { MessageBotBadge } from '@/components/message-author-avatar/message-bot-badge';
 import { PluginSlotRenderer } from '@/components/plugin-slot-renderer';
 import type { TTiptapInputHandle } from '@/components/tiptap-input';
 import { TiptapInput } from '@/components/tiptap-input';
@@ -17,8 +18,12 @@ import {
 import { useFlatPluginCommands } from '@/features/server/plugins/hooks';
 import { PluginComposerContext } from '@/features/server/plugins/use-plugin-composer';
 import { useUploadFiles } from '@/hooks/use-upload-files';
-import type { TConversation, TReplyTarget } from '@/types';
-import type { TJoinedPublicUser, TTempFile } from '@sharkord/shared';
+import type { TConversation } from '@/types';
+import type {
+  TJoinedPublicUser,
+  TMessageAuthor,
+  TTempFile
+} from '@sharkord/shared';
 import {
   ChannelPermission,
   isEmptyMessage,
@@ -58,7 +63,7 @@ type TMessageComposeProps = {
   typingUsers: TJoinedPublicUser[];
   inputStorageKey?: LocalStorageKey;
   inputDefaultMaxHeightVh?: number;
-  replyTarget?: TReplyTarget;
+  replyTarget?: TMessageAuthor;
   onCancelReply?: () => void;
   onArrowUp?: () => void;
   onResize?: () => void;
@@ -104,10 +109,7 @@ const MessageCompose = memo(
     const channel = useChannelById(channelId);
     const publicSettings = usePublicServerSettings();
     const allPluginCommands = useFlatPluginCommands();
-    const replyAuthorName = useMessageAuthorName({
-      userId: replyTarget?.userId ?? 0,
-      pluginId: replyTarget?.pluginId ?? ''
-    });
+    const replyAuthorName = useMessageAuthorName(replyTarget);
 
     const isDirectMessageUnavailable = useIsDirectMessageUnavailable(channelId);
 
@@ -336,6 +338,7 @@ const MessageCompose = memo(
                 <span className="truncate">
                   {t('replyingTo', { username: replyAuthorName })}
                 </span>
+                <MessageBotBadge pluginId={replyTarget.pluginId} />
               </div>
               <Button
                 size="icon"
