@@ -9,7 +9,6 @@ import { playSound } from '@/helpers/sounds';
 import { LocalStorageKey } from '@/helpers/storage';
 import { useTypingSignal } from '@/hooks/use-typing-signal';
 import { getTRPCClient } from '@/lib/trpc';
-import type { TReplyTarget } from '@/types';
 import {
   ChannelPermission,
   getTrpcError,
@@ -95,18 +94,6 @@ const Conversation = memo(
       handleArrowUpEdit,
       handleEditComplete
     } = useArrowUpEdit(messages);
-
-    const replyTarget = useMemo<TReplyTarget | undefined>(() => {
-      if (!replyingToMessage) {
-        return undefined;
-      }
-
-      if (replyingToMessage.pluginId) {
-        return { userId: null, pluginId: replyingToMessage.pluginId };
-      }
-
-      return { userId: replyingToMessage.userId, pluginId: null };
-    }, [replyingToMessage]);
 
     const { containerRef, onScroll, scrollToBottom, isAtBottom } =
       useScrollController({
@@ -270,7 +257,7 @@ const Conversation = memo(
           typingUsers={typingUsers}
           inputStorageKey={inputStorageKey}
           onCancelReply={handleCancelReply}
-          replyTarget={replyTarget}
+          replyTarget={replyingToMessage}
           onArrowUp={handleArrowUpEdit}
           onResize={onComposeResize}
         />

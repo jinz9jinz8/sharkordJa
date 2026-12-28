@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { ChannelPermission, type TFile, type TSettings, type TUser } from '.';
+import {
+  ChannelPermission,
+  type TFile,
+  type TMessageAuthor,
+  type TSettings,
+  type TUser
+} from '.';
 import type { WithOptional } from './type-utils';
 
 export enum StreamKind {
@@ -233,14 +239,13 @@ export type TThreadSummary = {
   replyUserIds: number[];
 };
 
-export type TFollowedThread = TThreadSummary & {
-  parentMessageId: number;
-  channelId: number;
-  userId: number | null;
-  pluginId: string | null;
-  content: string | null;
-  lastReplyAt: number;
-};
+export type TFollowedThread = TThreadSummary &
+  TMessageAuthor & {
+    parentMessageId: number;
+    channelId: number;
+    content: string | null;
+    lastReplyAt: number;
+  };
 
 export type TThreadFollowUpdate = TThreadReadState & {
   parentMessageId: number;

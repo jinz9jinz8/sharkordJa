@@ -1,6 +1,7 @@
 import { useMessageAuthorName } from '@/components/channel-view/text/hooks/use-message-author-name';
 import { MessageRenderer } from '@/components/channel-view/text/renderer';
 import { MessageAuthorAvatar } from '@/components/message-author-avatar';
+import { MessageBotBadge } from '@/components/message-author-avatar/message-bot-badge';
 import { RelativeTime } from '@/components/relative-time';
 import type { TMessageJumpToTarget } from '@/types';
 import type { TSearchResultMessage } from '@sharkord/shared';
@@ -31,16 +32,13 @@ const SearchResultMessageCard = memo(
     return (
       <div className="w-full overflow-hidden rounded-lg border border-border bg-card px-3 py-2 text-left">
         <div className="flex min-w-0 items-start gap-3">
-          <MessageAuthorAvatar
-            userId={message.userId}
-            pluginId={message.pluginId}
-            className="h-7 w-7"
-          />
+          <MessageAuthorAvatar author={message} className="h-7 w-7" />
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span className="max-w-55 truncate font-medium text-foreground">
                 {authorName}
               </span>
+              <MessageBotBadge pluginId={message.pluginId} />
               <span>•</span>
               <RelativeTime date={new Date(message.createdAt)}>
                 {(relativeTime) => <span>{relativeTime}</span>}

@@ -1656,9 +1656,26 @@ test('a user messages the plugin directly and gets its answer', async ({
 
   const token = Date.now();
 
+  const avatar =
+    '**/media-proxy?url=https%3A%2F%2Fexample.org%2Frelay-avatar.svg&signature=*';
+
+  await page.route(avatar, (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"/>'
+    })
+  );
   await sendMessage(page, `ping ${token}`);
 
-  await expect(messageByText(page, `pong ${token}`)).toBeVisible();
+  const groups = page.locator('.messages-group');
+  const answer = groups.filter({ hasText: `pong ${token}` });
+  const relayed = groups.filter({ hasText: 'Relayed message' });
+  const latest = relayed.last();
+
+  await expect(answer).toContainText('E2E Plugin');
+  await expect(latest).toContainText('Relay Alice');
+  await expect(latest.getByTitle('e2e-plugin')).toHaveText('bot');
+  await expect(latest.locator('img[src*="/media-proxy?url="]')).toBeVisible();
 });
 
 test('a public setting reaches other users as soon as it is saved', async ({

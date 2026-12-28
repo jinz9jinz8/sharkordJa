@@ -16,7 +16,9 @@ const PluginAvatar = memo(
     return (
       <div className="relative w-fit h-fit">
         <Avatar className={cn('h-8 w-8', className)}>
-          {avatarUrl && <AvatarImage src={avatarUrl} />}
+          {avatarUrl && (
+            <AvatarImage referrerPolicy="no-referrer" src={avatarUrl} />
+          )}
           <AvatarFallback className="bg-primary/10 text-xs">
             {name ? getInitialsFromName(name) : <Bot className="h-4 w-4" />}
           </AvatarFallback>

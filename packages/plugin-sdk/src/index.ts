@@ -215,8 +215,15 @@ export type TExternalStreamHandle = {
   }) => void;
 };
 
-/** how `messages.send` and `dms.send` post a message */
+/**
+ * how `messages.send` and `dms.send` post a message. authorName (up to 80
+ * characters) and authorAvatarUrl (HTTPS, up to 2048 characters) override
+ * the display independently. avatars follow the server's media proxy setting.
+ * the plugin remains the author and keeps its bot badge.
+ */
 export type TPluginMessageSendOptions = {
+  authorName?: string;
+  authorAvatarUrl?: string;
   /** the thread root, to post a reply in its thread */
   parentMessageId?: number;
   /** the message to quote, as an inline reply */
@@ -799,7 +806,7 @@ export interface PluginContext<C extends TPluginContract = TPluginContract> {
 
   /**
    * Messages the plugin sends are authored by the plugin, not by a user: they
-   * render with your name and logo and a bot badge, and they are not editable
+   * default to your name and logo with a bot badge, and they are not editable
    * by anyone in the client.
    */
   messages: {

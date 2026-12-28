@@ -22,7 +22,10 @@ import {
 } from 'drizzle-orm';
 import { db } from '..';
 import { attachFileToken, signAsset } from '../../helpers/files-crypto';
-import { proxyMessageMetadata } from '../../helpers/media-proxy';
+import {
+  getAuthorAvatarUrl,
+  proxyMessageMetadata
+} from '../../helpers/media-proxy';
 import {
   directMessages,
   files,
@@ -33,7 +36,10 @@ import {
 import { getSettings } from './server';
 import { getThreadSummaries } from './threads';
 
-const getReplyPreviewByMessageId = async (rows: TMessage[]) => {
+const getReplyPreviewByMessageId = async (
+  rows: TMessage[],
+  proxyEnabled: boolean
+) => {
   const replyToMessageIds = [
     ...new Set(
       rows
@@ -51,13 +57,18 @@ const getReplyPreviewByMessageId = async (rows: TMessage[]) => {
       id: messages.id,
       content: messages.content,
       userId: messages.userId,
+      authorName: messages.authorName,
+      authorAvatarUrl: messages.authorAvatarUrl,
       pluginId: messages.pluginId
     })
     .from(messages)
     .where(inArray(messages.id, replyToMessageIds));
 
   return replyRows.reduce<Record<number, TMessageReplyPreview>>((acc, row) => {
-    acc[row.id] = row;
+    acc[row.id] = {
+      ...row,
+      authorAvatarUrl: getAuthorAvatarUrl(row.authorAvatarUrl, proxyEnabled)
+    };
 
     return acc;
   }, {});
@@ -121,7 +132,7 @@ const joinMessagesWithRelations = async (
       .from(messageReactions)
       .leftJoin(files, eq(messageReactions.fileId, files.id))
       .where(inArray(messageReactions.messageId, messageIds)),
-    getReplyPreviewByMessageId(rows)
+    getReplyPreviewByMessageId(rows, storageMediaProxyEnabled)
   ]);
 
   const filesByMessage = fileRows.reduce<Record<number, TFile[]>>(
@@ -167,6 +178,10 @@ const joinMessagesWithRelations = async (
 
   return rows.map((msg) => ({
     ...msg,
+    authorAvatarUrl: getAuthorAvatarUrl(
+      msg.authorAvatarUrl,
+      storageMediaProxyEnabled
+    ),
     metadata: getMetadata(msg.metadata),
     files: filesByMessage[msg.id] ?? [],
     reactions: reactionsByMessage[msg.id] ?? [],

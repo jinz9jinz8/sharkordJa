@@ -27,6 +27,7 @@ import { loadMockedPlugins, resetPluginMocks } from '../../__tests__/mocks';
 import { findTestLog, tdb } from '../../__tests__/setup';
 import * as publishers from '../../db/publishers';
 import * as channelQueries from '../../db/queries/channels';
+import { getMessage } from '../../db/queries/messages';
 import {
   files,
   messageFiles,
@@ -37,6 +38,7 @@ import {
   users
 } from '../../db/schema';
 import { fileManager } from '../../helpers/file-manager';
+import { buildMediaProxyUrl } from '../../helpers/media-proxy';
 import { PLUGINS_PATH, PUBLIC_PATH, UPLOADS_PATH } from '../../helpers/paths';
 import { getPluginDataPath } from '../../helpers/plugin-paths';
 import { pubsub } from '../../utils/pubsub';
@@ -3116,6 +3118,102 @@ export { onLoad, onUnload };
   });
 
   describe('messages actions', () => {
+    test.each([true, false])(
+      'preserves the plugin identity and reply author with media proxy enabled: %s',
+      async (storageMediaProxyEnabled) => {
+        await tdb.update(settings).set({ storageMediaProxyEnabled });
+        const pluginId = 'plugin-message-actions';
+        const authorAvatarUrl = 'https://example.org/alice.png';
+
+        await pluginManager.load(pluginId);
+
+        const sent = (await pluginManager.executeCommand(
+          pluginId,
+          'send-message',
+          mockInvokerCtx,
+          {
+            channelId: 1,
+            content: 'hello',
+            authorName: ' Alice ',
+            authorAvatarUrl
+          }
+        )) as { messageId: number };
+        const reply = (await pluginManager.executeCommand(
+          pluginId,
+          'send-message',
+          mockInvokerCtx,
+          {
+            channelId: 1,
+            content: 'reply',
+            replyToMessageId: sent.messageId
+          }
+        )) as { messageId: number };
+
+        const [original, message] = await Promise.all([
+          getMessage(sent.messageId),
+          getMessage(reply.messageId)
+        ]);
+        const avatar = storageMediaProxyEnabled
+          ? buildMediaProxyUrl(authorAvatarUrl)
+          : authorAvatarUrl;
+
+        expect(original).toMatchObject({
+          pluginId,
+          userId: null,
+          authorName: 'Alice',
+          authorAvatarUrl: avatar
+        });
+
+        expect(message).toMatchObject({
+          pluginId,
+          userId: null,
+          authorName: null,
+          authorAvatarUrl: null,
+          replyTo: {
+            id: sent.messageId,
+            pluginId,
+            userId: null,
+            authorName: 'Alice',
+            authorAvatarUrl: avatar
+          }
+        });
+      }
+    );
+
+    test.each(['   ', 'a'.repeat(81), 'Alice\nBob', 'Alice\u202e'])(
+      'rejects invalid author name %s',
+      async (authorName) => {
+        await pluginManager.load('plugin-message-actions');
+
+        await expect(
+          pluginManager.executeCommand(
+            'plugin-message-actions',
+            'send-message',
+            mockInvokerCtx,
+            { channelId: 1, content: 'hello', authorName }
+          )
+        ).rejects.toThrow('Invalid message author name.');
+      }
+    );
+
+    test.each([
+      'http://example.org/a',
+      'data:image/png,foo',
+      'https://user@example.org/a',
+      'bad url'
+    ])('rejects invalid avatar %s', async (authorAvatarUrl) => {
+      await pluginManager.load('plugin-message-actions');
+
+      await expect(
+        pluginManager.executeCommand(
+          'plugin-message-actions',
+          'send-message',
+          mockInvokerCtx,
+          { channelId: 1, content: 'hello', authorAvatarUrl }
+        )
+      ).rejects.toThrow('Invalid message author avatar URL.');
+    });
+
     test('should let plugin edit its own message', async () => {
       await pluginManager.load('plugin-message-actions');
 
